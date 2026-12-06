@@ -1,0 +1,55 @@
+---
+// Header.astro · Encabezado con logo y menú de navegación
+// Astro.url.pathname nos dice en qué página estamos,
+// así marcamos el enlace activo sin escribirlo a mano.
+// replace quita la "/" final: "/productos/" → "/productos" ("/" queda igual)
+const rutaActual = Astro.url.pathname.replace(/(.)\/$/, "$1");
+
+const enlaces = [
+  { texto: "", href: "/" },
+  { texto: "", href: "/" },
+];
+---
+
+<header class="encabezado">
+  <div class="barra">
+    <a class="marca" href="/">
+   
+      <span></span>
+    </a>
+
+    <nav aria-label="Principal">
+      <ul class="menu">
+        {
+          enlaces.map((enlace) => (
+            <li>
+              <a href={enlace.href} class={rutaActual === enlace.href ? "activo" : ""}>
+                {enlace.texto}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  header { background: #2b2622; color: #fff; display: flex;
+           justify-content: space-between; align-items: center; padding: 10px 24px; }
+  header a { color: #fff; text-decoration: none; font-weight: 700; }
+  nav ul { list-style: none; display: flex; gap: 12px; margin: 0; padding: 0; }
+</style>
+<header>
+  <a href="/" class="logo">
+    <img src="/favicon.svg" alt="" width="28" height="28" />
+    <span>Tienda Austro</span>
+  </a>
+
+  <nav>
+    <ul>
+      <li><a href="/">Inicio</a></li>
+      <li><a href="/productos">Productos</a></li>
+    </ul>
+  </nav>
+</header>
